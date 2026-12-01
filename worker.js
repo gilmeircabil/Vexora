@@ -2,16 +2,18 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Proxy all /api/* requests directly to your Render backend
+    // Proxy all /api/* requests directly to the Render backend
     if (url.pathname.startsWith('/api')) {
-      const targetUrl = new URL(
-        url.pathname + url.search,
-        'https://vexora-backend-ilhn.onrender.com',
-      );
+      const backendOrigin = (
+        env.BACKEND_URL || 'https://vexora-backend-ilhn.onrender.com'
+      ).replace(/\/+$/, '');
+      const targetUrl = new URL(url.pathname + url.search, backendOrigin);
 
       // Clone original headers and forward to backend
       const headers = new Headers(request.headers);
-      headers.set('Host', 'vexora-backend-ilhn.onrender.com');
+      headers.set('Host', targetUrl.host);
+      headers.set('X-Forwarded-Proto', 'https');
+      headers.set('X-Forwarded-Host', url.host);
 
       const hasBody = request.method !== 'GET' && request.method !== 'HEAD';
 

@@ -27,8 +27,6 @@ const envSchema = z
     DONATION_MIN_AMOUNT: z.coerce.number().default(20),
     DONATION_MAX_AMOUNT: z.coerce.number().default(500000),
     DONATION_CURRENCY: z.string().default('PHP'),
-    FASTAPI_AI_URL: z.string().default('http://127.0.0.1:8000'),
-    FASTAPI_AI_SECRET: z.string().default('vexoramods_internal_ai_secret_key_8899'),
     AI_PROVIDER: z
       .enum(['auto', 'gemini', 'nvidia', 'openrouter', 'groq', 'ollama'])
       .default('auto'),
