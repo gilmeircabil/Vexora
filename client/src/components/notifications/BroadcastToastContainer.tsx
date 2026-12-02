@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Info, CheckCircle2, AlertTriangle, Megaphone, X } from 'lucide-react';
 import { useBroadcastNotifications } from '../../context/BroadcastNotificationContext.js';
 import type { BroadcastAnnouncement } from '../../services/announcementApi.js';
+import { toastSlideVariant } from '../motion/motionConfig.js';
 
 const TYPE_CONFIG = {
   info: {
@@ -88,12 +90,17 @@ export const BroadcastToastCard: React.FC<ToastCardProps> = ({ announcement, onD
   }, [announcement._id, isPaused, onDismiss]);
 
   return (
-    <div
+    <motion.div
       role="alert"
       aria-live="polite"
+      variants={toastSlideVariant}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      layout
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="pointer-events-auto relative w-full overflow-hidden rounded-2xl border border-[var(--theme-gray-border)] bg-[var(--theme-surface)] p-4 shadow-xl transition-all hover:-translate-y-0.5 animate-in slide-in-from-right-4 duration-300 text-[var(--theme-dirty-white)]"
+      className="pointer-events-auto relative w-full overflow-hidden rounded-2xl border border-[var(--theme-gray-border)] bg-[var(--theme-surface)] p-4 shadow-xl transition-transform hover:-translate-y-0.5 text-[var(--theme-dirty-white)]"
     >
       {/* Top Header Row */}
       <div className="flex items-start justify-between gap-3">
@@ -153,7 +160,7 @@ export const BroadcastToastCard: React.FC<ToastCardProps> = ({ announcement, onD
           style={{ width: `${progress}%` }}
         />
       </div>
-    </div>
+    </motion.div>
   );
 };
 
@@ -166,22 +173,22 @@ export const BroadcastToastContainer: React.FC = () => {
     return null;
   }
 
-  if (!visibleAnnouncements || visibleAnnouncements.length === 0) {
-    return null;
-  }
-
   return (
-    <div
-      aria-label="Global broadcast announcements"
-      className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[9999] pointer-events-none flex flex-col gap-3 w-[calc(100vw-2rem)] sm:w-[380px] max-w-[420px]"
-    >
-      {visibleAnnouncements.map((announcement) => (
-        <BroadcastToastCard
-          key={announcement._id}
-          announcement={announcement}
-          onDismiss={dismiss}
-        />
-      ))}
-    </div>
+    <AnimatePresence initial={false}>
+      {visibleAnnouncements && visibleAnnouncements.length > 0 && (
+        <div
+          aria-label="Global broadcast announcements"
+          className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[9999] pointer-events-none flex flex-col gap-3 w-[calc(100vw-2rem)] sm:w-[380px] max-w-[420px]"
+        >
+          {visibleAnnouncements.map((announcement) => (
+            <BroadcastToastCard
+              key={announcement._id}
+              announcement={announcement}
+              onDismiss={dismiss}
+            />
+          ))}
+        </div>
+      )}
+    </AnimatePresence>
   );
 };

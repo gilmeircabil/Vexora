@@ -196,7 +196,7 @@ export const CommunityPage: React.FC = () => {
       {/* Open Editorial Header & Single Telemetry Strip */}
       <div className="space-y-6">
         <div className="space-y-2">
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-100">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--theme-dirty-white)]">
             Support VexoraMods
           </h1>
           <p className="text-sm sm:text-base font-normal text-slate-400 max-w-3xl leading-relaxed">
@@ -209,9 +209,9 @@ export const CommunityPage: React.FC = () => {
         {/* Community Telemetry Strip */}
         <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] rounded-3xl p-6 sm:p-8 shadow-sm grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:divide-x lg:divide-slate-800">
           <div className="lg:pr-4">
-            <div className="text-2xl sm:text-3xl font-extrabold text-slate-100">
+            <div className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-dirty-white)]">
               {isLoadingBoard ? (
-                <div className="h-8 w-24 bg-slate-800 rounded-lg animate-pulse my-0.5" />
+                <div className="h-8 w-24 bg-[var(--theme-surface-raised)] rounded-lg animate-pulse my-0.5" />
               ) : (
                 platformStats.totalMembers.toLocaleString()
               )}
@@ -220,9 +220,9 @@ export const CommunityPage: React.FC = () => {
           </div>
 
           <div className="lg:px-5">
-            <div className="text-2xl sm:text-3xl font-extrabold text-slate-100">
+            <div className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-dirty-white)]">
               {isLoadingBoard ? (
-                <div className="h-8 w-24 bg-slate-800 rounded-lg animate-pulse my-0.5" />
+                <div className="h-8 w-24 bg-[var(--theme-surface-raised)] rounded-lg animate-pulse my-0.5" />
               ) : (
                 platformStats.totalPublishedPosts.toLocaleString()
               )}
@@ -233,9 +233,9 @@ export const CommunityPage: React.FC = () => {
           </div>
 
           <div className="lg:px-5">
-            <div className="text-2xl sm:text-3xl font-extrabold text-slate-100">
+            <div className="text-2xl sm:text-3xl font-extrabold text-[var(--theme-dirty-white)]">
               {isLoadingBoard ? (
-                <div className="h-8 w-24 bg-slate-800 rounded-lg animate-pulse my-0.5" />
+                <div className="h-8 w-24 bg-[var(--theme-surface-raised)] rounded-lg animate-pulse my-0.5" />
               ) : (
                 (platformStats.totalSupporters || summary?.uniqueSupporters || 0).toLocaleString()
               )}
@@ -250,8 +250,8 @@ export const CommunityPage: React.FC = () => {
             </div>
             {isLoadingBoard ? (
               <div className="space-y-1.5 mt-1.5">
-                <div className="h-4 w-28 bg-slate-800 rounded animate-pulse" />
-                <div className="h-3 w-16 bg-slate-800 rounded animate-pulse" />
+                <div className="h-4 w-28 bg-[var(--theme-surface-raised)] rounded animate-pulse" />
+                <div className="h-3 w-16 bg-[var(--theme-surface-raised)] rounded animate-pulse" />
               </div>
             ) : topSupporter ? (
               <div className="mt-0.5">
@@ -464,7 +464,7 @@ export const CommunityPage: React.FC = () => {
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--theme-gray-border)] pb-4">
               <div>
-                <h2 className="text-2xl font-extrabold text-slate-100 flex items-center gap-2">
+                <h2 className="text-2xl font-extrabold text-[var(--theme-dirty-white)] flex items-center gap-2">
                   <Trophy className="w-6 h-6 text-amber-400" />
                   <span>Supporter Leaderboard</span>
                 </h2>
@@ -474,14 +474,14 @@ export const CommunityPage: React.FC = () => {
               </div>
 
               {/* Leaderboard Period Switcher */}
-              <div className="inline-flex items-center bg-slate-900 p-1 rounded-xl border border-[var(--theme-gray-border)] self-start">
+              <div className="inline-flex items-center bg-[var(--theme-surface-raised)] p-1 rounded-xl border border-[var(--theme-gray-border)] self-start">
                 <button
                   type="button"
                   onClick={() => setActiveTab('all-time')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
                     activeTab === 'all-time'
                       ? 'bg-[var(--theme-dirty-white)] text-[var(--theme-canvas)] hover:bg-[var(--theme-dirty-white-muted)] shadow-xs'
-                      : 'text-slate-400 hover:text-white'
+                      : 'text-slate-400 hover:text-[var(--theme-dirty-white)]'
                   }`}
                 >
                   All-Time
@@ -492,7 +492,7 @@ export const CommunityPage: React.FC = () => {
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
                     activeTab === 'monthly'
                       ? 'bg-[var(--theme-dirty-white)] text-[var(--theme-canvas)] hover:bg-[var(--theme-dirty-white-muted)] shadow-xs'
-                      : 'text-slate-400 hover:text-white'
+                      : 'text-slate-400 hover:text-[var(--theme-dirty-white)]'
                   }`}
                 >
                   Monthly
@@ -503,7 +503,7 @@ export const CommunityPage: React.FC = () => {
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
                     activeTab === 'recent'
                       ? 'bg-[var(--theme-dirty-white)] text-[var(--theme-canvas)] hover:bg-[var(--theme-dirty-white-muted)] shadow-xs'
-                      : 'text-slate-400 hover:text-white'
+                      : 'text-slate-400 hover:text-[var(--theme-dirty-white)]'
                   }`}
                 >
                   Recent

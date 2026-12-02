@@ -1,11 +1,17 @@
 import React, { Suspense, useState, useEffect } from 'react';
-import { Outlet, useLocation, Link } from 'react-router';
+import { useOutlet, useLocation, Link } from 'react-router';
 import { Wrench } from 'lucide-react';
 import { Header } from './Header.js';
 import { Footer } from './Footer.js';
 import { MaintenanceModal } from '../common/LockedPageModal.js';
 import { AuthRequiredModal } from '../common/AuthRequiredModal.js';
-import { WindBackground } from '../common/WindBackground.js';
+import { FluidSmokeBackground } from '../common/FluidSmokeBackground.js';
+import {
+  ScrollProgressBar,
+  PageTransition,
+  CyanSpinner,
+} from '../motion/MotionPrimitives.js';
+import type { PageTransitionMode } from '../motion/motionConfig.js';
 import { useAuth } from '../../context/AuthContext.js';
 import { useMaintenance } from '../../context/MaintenanceContext.js';
 import { FULLSCREEN_EVENT } from '../../features/education/shared/useFullscreenMode.js';
@@ -25,8 +31,16 @@ const PUBLIC_PATHS = new Set([
 
 export const AppLayout: React.FC = () => {
   const location = useLocation();
+  const outlet = useOutlet();
   const { isAuthenticated, isLoading, user } = useAuth();
   const { maintenance, checkRouteLock } = useMaintenance();
+
+  const transitionMode: PageTransitionMode =
+    location.pathname.startsWith('/studio') || location.pathname.startsWith('/ai-chat')
+      ? 'glitchBrief'
+      : location.pathname === '/tools'
+        ? 'cyanWipe'
+        : 'default';
 
   const lockStatus = checkRouteLock(location.pathname);
   const isAdmin = user?.role === 'admin';
@@ -78,21 +92,26 @@ export const AppLayout: React.FC = () => {
   }
 
   return (
-    <div className="flex flex-col min-h-screen relative overflow-x-clip">
-      <WindBackground />
-      {/* Top Golden Route Transition Progress Bar */}
+    <div className="flex flex-col min-h-screen relative overflow-x-clip bg-[var(--surface)] text-[var(--rgb-muted)]">
+      {/* Real-time WebGL Volumetric Smoke Background (pauses off-screen & respects reduced motion) */}
+      {!isFullBleedRoute && !isFocusMode && <FluidSmokeBackground />}
+
+      {/* Scroll Progress Indicator */}
+      <ScrollProgressBar />
+
+      {/* Top Chromatic Route Transition Progress Bar */}
       <div
         key={`progress-${location.pathname}`}
         data-testid="route-transition-progress"
         aria-hidden="true"
         className="fixed top-0 left-0 right-0 z-50 h-0.5 pointer-events-none overflow-hidden"
       >
-        <div className="h-full w-full bg-[var(--theme-yellow)] shadow-[0_0_10px_var(--theme-yellow)] route-progress-bar" />
+        <div className="h-full w-full bg-[#161616] route-progress-bar" />
       </div>
       {/* Accessible Skip to Content Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 px-4 py-2 bg-[var(--theme-dirty-white)] text-[var(--theme-canvas)] font-semibold text-xs uppercase tracking-wider rounded-full shadow-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 px-4 py-2 bg-[var(--black)] text-white border border-[var(--cyan)] font-bold text-xs uppercase tracking-widest rounded-none"
       >
         Skip to main content
       </a>
@@ -149,28 +168,28 @@ export const AppLayout: React.FC = () => {
           <AuthRequiredModal pageTitle={lockStatus.pageTitle || 'this feature'} />
         ) : null}
 
-        <div
-          key={location.pathname}
-          data-testid="page-transition-stage"
-          data-route-key={location.pathname}
-          className={`page-transition-enter ${
+        <PageTransition
+          transitionKey={location.pathname}
+          mode={transitionMode}
+          className={
             isMaintenanceActiveForUser || requiresAuth
               ? 'pointer-events-none select-none filter blur-[3px] opacity-40'
               : isFullBleedRoute
                 ? 'flex-1 w-full flex flex-col min-h-0'
                 : ''
-          }`}
+          }
         >
           <Suspense
             fallback={
-              <div className="py-20 text-center text-xs font-mono font-bold uppercase tracking-wider text-neutral-500">
-                Loading...
+              <div className="py-20 flex flex-col items-center justify-center gap-3 text-xs font-mono font-bold uppercase tracking-wider text-[var(--rgb-muted)]">
+                <CyanSpinner label="Loading page" />
+                <span>Loading...</span>
               </div>
             }
           >
-            <Outlet />
+            {outlet}
           </Suspense>
-        </div>
+        </PageTransition>
       </main>
       {!isFullBleedRoute && !isFocusMode && <Footer />}
     </div>

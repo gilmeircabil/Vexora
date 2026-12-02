@@ -470,7 +470,7 @@ const MarkdownRenderer: React.FC<{ content: string; isStreaming?: boolean }> = (
               <button
                 type="button"
                 onClick={() => copyToClipboard(code, codeIndex)}
-                className="inline-flex items-center gap-1.5 text-[11px] font-bold text-neutral-300 hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[11px] font-bold text-neutral-300 hover:text-[var(--theme-dirty-white)] transition-colors cursor-pointer"
               >
                 {copiedIndex === codeIndex ? (
                   <>
@@ -1287,7 +1287,7 @@ export const AiChatPage: React.FC = () => {
   const userBadge = isAuthenticated && user ? (user.role === 'admin' ? 'Admin' : 'Free') : 'Guest';
 
   return (
-    <div className="w-full h-screen bg-transparent text-slate-100 flex overflow-hidden font-sans select-text">
+    <div className="w-full h-screen bg-transparent text-[var(--theme-dirty-white)] flex overflow-hidden font-sans select-text">
       {/* Mobile Drawer Overlay */}
       {isSidebarOpen && (
         <div
@@ -1555,7 +1555,7 @@ export const AiChatPage: React.FC = () => {
                         >
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-black text-xs text-slate-100">{m.name}</span>
+                              <span className="font-black text-xs text-[var(--theme-dirty-white)]">{m.name}</span>
                               <span className="text-[9px] font-mono px-1.5 py-0.2 rounded-full border border-[var(--theme-gray-border)] bg-[var(--theme-surface-raised)] font-bold">
                                 {m.badge}
                               </span>
@@ -1565,7 +1565,7 @@ export const AiChatPage: React.FC = () => {
                             </p>
                           </div>
                           {isSelected && (
-                            <Check className="w-3.5 h-3.5 text-slate-100 stroke-[3] shrink-0 mt-0.5" />
+                            <Check className="w-3.5 h-3.5 text-[var(--theme-dirty-white)] stroke-[3] shrink-0 mt-0.5" />
                           )}
                         </button>
                       </React.Fragment>
@@ -1643,7 +1643,7 @@ export const AiChatPage: React.FC = () => {
                   </div>
 
                   <div className="space-y-1.5">
-                    <h2 className="text-xl sm:text-2xl font-black text-slate-100 tracking-tight">
+                    <h2 className="text-xl sm:text-2xl font-black text-[var(--theme-dirty-white)] tracking-tight">
                       What can I help you build or learn today?
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto font-medium">
@@ -1697,12 +1697,12 @@ export const AiChatPage: React.FC = () => {
                                     className="max-h-60 max-w-full rounded-2xl border border-[var(--theme-gray-border)] object-cover cursor-zoom-in hover:opacity-95 shadow-xs transition-opacity"
                                   />
                                 ) : (
-                                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--theme-surface-raised)] border border-[var(--theme-gray-border)] text-xs font-mono font-bold text-slate-100">
-                                    <FileText className="w-4 h-4 text-slate-100 shrink-0" />
+                                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--theme-surface-raised)] border border-[var(--theme-gray-border)] text-xs font-mono font-bold text-[var(--theme-dirty-white)]">
+                                    <FileText className="w-4 h-4 text-[var(--theme-dirty-white)] shrink-0" />
                                     <span className="truncate max-w-[200px]">
                                       {msg.attachment.name}
                                     </span>
-                                    <span className="text-[10px] text-slate-300 shrink-0">
+                                    <span className="text-[10px] text-[var(--theme-gray-muted)] shrink-0">
                                       ({formatBytes(msg.attachment.size)})
                                     </span>
                                   </div>
@@ -1716,7 +1716,7 @@ export const AiChatPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => copyMessage(msg.content, msg.id)}
-                              className="p-1 hover:text-slate-100 transition-colors cursor-pointer"
+                              className="p-1 hover:text-[var(--theme-dirty-white)] transition-colors cursor-pointer"
                               title="Copy prompt"
                             >
                               <Copy className="w-3.5 h-3.5" />
@@ -1880,7 +1880,7 @@ export const AiChatPage: React.FC = () => {
                     </div>
                   )}
                   <div className="min-w-0 pr-1">
-                    <div className="font-bold text-slate-100 truncate max-w-[200px] sm:max-w-xs text-xs">
+                    <div className="font-bold text-[var(--theme-dirty-white)] truncate max-w-[200px] sm:max-w-xs text-xs">
                       {attachedFile.name}
                     </div>
                     <div className="text-[10px] font-mono text-slate-400">
@@ -1890,7 +1890,7 @@ export const AiChatPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleClearAttachment}
-                    className="p-1 rounded-md hover:bg-black/10 text-slate-400 hover:text-slate-100 cursor-pointer"
+                    className="p-1 rounded-md hover:bg-black/10 text-slate-400 hover:text-[var(--theme-dirty-white)] cursor-pointer"
                     title="Remove attachment"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -2068,7 +2068,7 @@ export const AiChatPage: React.FC = () => {
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-slate-400 font-medium">Speed:</span>
-                      <span className="font-mono font-bold text-[11px] text-slate-100">
+                      <span className="font-mono font-bold text-[11px] text-[var(--theme-dirty-white)]">
                         ~700ms TTFB
                       </span>
                     </div>

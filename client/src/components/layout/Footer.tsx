@@ -24,8 +24,8 @@ export const Footer: React.FC = () => {
   }, []);
 
   return (
-    <footer id="contact" className="mt-20 py-8 px-4 sm:px-6">
-      <div className="max-w-7xl mx-auto rounded-3xl border border-[var(--theme-gray-border)] bg-[var(--theme-surface)] shadow-sm p-8 sm:p-12 transition-colors text-[var(--theme-dirty-white)]">
+    <footer id="contact" className="band mt-20 border-t border-[var(--rgb-rule)] py-14 px-4 sm:px-6 text-white">
+      <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
           {/* Col 1: Mission & Identity */}
           <div className="md:col-span-1 space-y-3">

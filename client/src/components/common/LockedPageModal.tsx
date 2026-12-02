@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router';
+import { motion } from 'framer-motion';
 import { Wrench, ArrowLeft, Clock } from 'lucide-react';
+import { modalOverlayVariant, modalContentVariant } from '../motion/motionConfig.js';
 
 export interface MaintenanceModalProps {
   title?: string;
@@ -18,14 +20,24 @@ export const MaintenanceModal: React.FC<MaintenanceModalProps> = ({
   accentColor = '#FB923C',
 }) => {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200"
+    <motion.div
+      variants={modalOverlayVariant}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="maintenance-modal-title"
       aria-describedby="maintenance-modal-desc"
     >
-      <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center space-y-5 relative text-[var(--theme-dirty-white)]">
+      <motion.div
+        variants={modalContentVariant}
+        initial="hidden"
+        animate="visible"
+        exit="exit"
+        className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center space-y-5 relative text-[var(--theme-dirty-white)]"
+      >
         {/* Maintenance Badge */}
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-[11px] font-semibold uppercase tracking-wider text-amber-400">
           <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
@@ -80,8 +92,8 @@ export const MaintenanceModal: React.FC<MaintenanceModalProps> = ({
             <span>Return to Homepage</span>
           </Link>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 

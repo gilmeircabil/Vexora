@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { ArrowUpRight, Sparkles, Star } from 'lucide-react';
+import { Sparkles, Star } from 'lucide-react';
 import {
   type ToolDefinition,
   getToolRoute,
@@ -29,21 +29,21 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
   };
 
   const isFlagship = tool.slug === 'smart-image-studio';
-  const categoryLabel = isFlagship ? 'Flagship Studio' : (unifiedCategory || 'Utility');
+  const categoryLabel = isFlagship ? 'Flagship Studio' : unifiedCategory || 'Utility';
 
   return (
     <Link
       to={route}
-      className="group flex flex-col justify-between bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-[var(--theme-gray-subtle)] hover:-translate-y-0.5 active:scale-[0.99] transition-all text-left relative overflow-hidden"
+      className="card group flex flex-col justify-between rounded-none p-6 text-left relative"
     >
       <div>
-        {/* Top Header: Category pill & AI badge (Soft Black, Dirty White, Gray System) */}
-        <div className="flex items-center justify-between gap-2 mb-3">
+        {/* Top Header: Category eyebrow & AI badge */}
+        <div className="flex items-center justify-between gap-2 mb-4">
           <span
-            className={`inline-flex items-center px-3 py-1 rounded-full border font-bold text-[10px] uppercase tracking-wider ${
+            className={`inline-flex items-center px-2.5 py-0.5 rounded-none border text-[10px] font-mono font-bold uppercase tracking-widest ${
               isFlagship
-                ? 'bg-[var(--theme-dirty-white)] text-[var(--theme-canvas)] border-[var(--theme-dirty-white)]'
-                : 'bg-[var(--theme-surface-raised)] text-[var(--theme-dirty-white)] border-[var(--theme-gray-border)]'
+                ? 'bg-white text-[var(--black)] border-white'
+                : 'bg-[var(--black)] text-[var(--cyan)] border-[var(--rgb-rule)]'
             }`}
           >
             {categoryLabel}
@@ -51,13 +51,13 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
 
           <div className="flex items-center gap-1.5">
             {tool.isExternal && (
-              <span className="inline-flex items-center gap-1 bg-[var(--theme-canvas)] text-[var(--theme-gray-muted)] px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border border-[var(--theme-gray-border)]">
+              <span className="inline-flex items-center gap-1 bg-[var(--black)] text-[var(--rgb-muted)] px-2 py-0.5 rounded-none text-[10px] font-mono uppercase tracking-widest border border-[var(--rgb-rule)]">
                 External Tool
               </span>
             )}
             {isAi && (
-              <span className="inline-flex items-center gap-1 bg-[var(--theme-surface-raised)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
-                <Sparkles className="w-3 h-3 stroke-[2.2]" />
+              <span className="inline-flex items-center gap-1 bg-[var(--black)] border border-[var(--magenta)]/50 text-[var(--magenta)] px-2 py-0.5 rounded-none text-[10px] font-mono uppercase tracking-widest">
+                <Sparkles className="w-3 h-3 stroke-[2]" />
                 <span>AI</span>
               </span>
             )}
@@ -68,15 +68,15 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
                 isFav ? `Remove ${tool.name} from favorites` : `Add ${tool.name} to favorites`
               }
               title={isFav ? 'Remove from favorites' : 'Add to favorites'}
-              className={`p-1.5 rounded-full transition-all flex items-center justify-center cursor-pointer ${
+              className={`p-1.5 rounded-none border transition-colors duration-200 flex items-center justify-center cursor-pointer ${
                 isFav
-                  ? 'bg-amber-950/60 text-amber-400 border border-amber-700 shadow-xs hover:scale-110 active:scale-95'
-                  : 'bg-[var(--theme-surface-raised)] border border-[var(--theme-gray-border)] text-[var(--theme-gray-muted)] hover:text-[var(--theme-dirty-white)] hover:border-[var(--theme-gray-subtle)] hover:bg-[var(--theme-surface)] hover:scale-110 active:scale-95'
+                  ? 'bg-[var(--cyan)] text-[var(--black)] border-[var(--cyan)]'
+                  : 'bg-[var(--black)] border-[var(--rgb-rule)] text-[var(--rgb-muted)] hover:text-white hover:border-[var(--cyan)]'
               }`}
             >
               <Star
-                className={`w-3.5 h-3.5 stroke-[2.2] transition-colors ${
-                  isFav ? 'fill-amber-400 text-amber-400' : 'fill-transparent'
+                className={`w-3.5 h-3.5 stroke-[2] transition-colors duration-200 ${
+                  isFav ? 'fill-current' : 'fill-transparent'
                 }`}
               />
             </button>
@@ -85,33 +85,27 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
 
         {/* Tool Icon + Title & Tagline */}
         <div className="flex items-start gap-3.5 mb-2">
-          <div
-            className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 shadow-xs transition-colors ${
-              isFlagship
-                ? 'bg-[var(--theme-surface-raised)] text-[var(--theme-dirty-white)] border-[var(--theme-gray-border)]'
-                : 'bg-[var(--theme-surface-raised)] text-[var(--theme-dirty-white)] border-[var(--theme-gray-border)] group-hover:bg-[var(--theme-surface)] group-hover:border-[var(--theme-gray-subtle)]'
-            }`}
-          >
-            <Icon name={tool.iconName} className="w-5 h-5 stroke-[2.2]" />
+          <div className="w-11 h-11 rounded-none border border-[var(--rgb-rule)] bg-[var(--black)] text-white flex items-center justify-center shrink-0 transition-colors duration-200 group-hover:border-[var(--cyan)] group-hover:text-[var(--cyan)]">
+            <Icon name={tool.iconName} className="w-5 h-5 stroke-[1.75]" />
           </div>
 
           <div className="min-w-0 flex-1">
-            <h3 className="font-bold text-base text-[var(--theme-dirty-white)] group-hover:text-white transition-colors truncate">
+            <h3 className="font-bold text-base text-white truncate">
               {tool.name}
             </h3>
-            <p className="text-xs font-normal text-[var(--theme-gray-muted)] line-clamp-2 mt-0.5 leading-relaxed">
+            <p className="text-xs font-normal text-[var(--rgb-muted)] line-clamp-2 mt-1 leading-relaxed">
               {tool.tagline}
             </p>
           </div>
         </div>
       </div>
 
-      {/* Footer: Open Tool Action with Circular Arrow */}
-      <div className="mt-4 pt-3 border-t border-[var(--theme-gray-border)] flex items-center justify-between">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--theme-gray-muted)] group-hover:text-[var(--theme-dirty-white)] transition-colors">
+      {/* Footer: Open Tool Action */}
+      <div className="mt-5 pt-3 border-t border-[var(--rgb-rule)] flex items-center justify-between">
+        <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--rgb-muted)] group-hover:text-[var(--cyan)] transition-colors duration-200">
           {tool.isExternal ? 'View External Tool' : 'Open Tool'}
         </span>
-        <span className="w-8 h-8 rounded-full bg-[var(--theme-yellow)] group-hover:bg-[var(--theme-yellow-hover)] text-[var(--theme-canvas)] flex items-center justify-center font-bold text-xs transition-transform group-hover:rotate-45 shadow-xs">
+        <span className="w-8 h-8 rounded-none border border-white/40 bg-transparent group-hover:border-[var(--cyan)] group-hover:text-[var(--cyan)] text-white flex items-center justify-center font-bold text-xs transition-colors duration-200">
           ↗
         </span>
       </div>

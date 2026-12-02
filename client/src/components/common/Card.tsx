@@ -9,9 +9,8 @@ export const Card: React.FC<CardProps> = ({ className, hoverable = false, childr
   return (
     <div
       className={cn(
-        'bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] rounded-2xl p-6 shadow-sm text-[var(--theme-dirty-white)] transition-all',
-        hoverable &&
-          'hover:-translate-y-0.5 hover:border-[var(--theme-gray-subtle)] hover:bg-[var(--theme-surface-raised)] cursor-pointer',
+        'card rounded-none bg-[var(--rgb-panel)] text-white p-6',
+        hoverable && 'cursor-pointer',
         className,
       )}
       {...props}

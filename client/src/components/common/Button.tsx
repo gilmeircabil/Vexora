@@ -21,24 +21,24 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-bold rounded-xl transition-all select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98]';
+      'button inline-flex items-center justify-center font-bold rounded-none select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
 
     const variants = {
       primary:
-        'bg-[var(--theme-yellow)] text-[var(--theme-canvas)] hover:bg-[var(--theme-yellow-hover)] border border-[var(--theme-yellow)] shadow-xs font-bold',
+        'bg-transparent text-white border border-white hover:border-[var(--cyan)] hover:bg-white/5',
       secondary:
-        'bg-[var(--theme-surface)] text-[var(--theme-silver)] border border-[var(--theme-gray-border)] hover:bg-[var(--theme-surface-raised)] shadow-xs',
-      outline:
-        'bg-transparent text-[var(--theme-silver)] border border-[var(--theme-gray-border)] hover:bg-[var(--theme-surface)]',
+        'bg-[var(--rgb-panel)] text-white border border-white/40 hover:border-[var(--cyan)] hover:bg-white/10',
+      outline: 'button--outline border border-white/55',
       ghost:
-        'border-transparent shadow-none hover:shadow-none bg-transparent text-[var(--theme-gray-muted)] hover:text-[var(--theme-silver)] hover:bg-[var(--theme-surface)]',
-      danger: 'bg-red-950/60 text-red-300 border border-red-800 hover:bg-red-900 hover:text-white shadow-xs',
+        'border-transparent bg-transparent text-[var(--rgb-muted)] hover:text-white hover:bg-white/5',
+      danger:
+        'bg-[var(--red)]/15 text-white border border-[var(--red)] hover:bg-[var(--red)]/30',
     };
 
     const sizes = {
-      sm: 'text-xs px-3 py-1.5 gap-1.5',
-      md: 'text-sm px-4 py-2 gap-2',
-      lg: 'text-base px-5 py-2.5 gap-2.5',
+      sm: 'text-xs px-3.5 py-2 gap-1.5',
+      md: 'text-xs sm:text-sm px-5 py-2.5 gap-2',
+      lg: 'text-sm px-8 py-4 gap-2.5',
     };
 
     return (

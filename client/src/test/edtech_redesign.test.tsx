@@ -82,31 +82,32 @@ describe('Modern Campus & Clean EdTech Design System Suite', () => {
     // Subtle border instead of bright border
     expect(headerEl?.className).toMatch(/border-\[var\(--theme-gray-border\)|border-slate-800/);
 
-    // Ratings CTA uses theme token
+    // Ratings CTA uses sharp RGB Split button class
     const ctaButton = screen.getByRole('link', { name: /Ratings|Get In Touch/i });
     expect(ctaButton).toBeInTheDocument();
-    expect(ctaButton.className).toMatch(/bg-\[var\(--theme-yellow\)|bg-\[var\(--theme-dirty-white\)|bg-\[\#2563eb\]/);
+    expect(ctaButton.className).toContain('button');
   });
 
-  it('renders BrandLogo with academic royal blue emblem and refined soft elevation', () => {
+  it('renders BrandLogo with RGB Split wordmark', () => {
     const { container } = render(<BrandLogo size="md" />);
-    const emblem = container.firstChild?.firstChild as HTMLElement;
-    expect(emblem).toBeInTheDocument();
-    expect(emblem.className).toMatch(/bg-\[var\(--theme-yellow\)|bg-\[var\(--theme-dirty-white\)|bg-\[var\(--theme-surface-raised\)|bg-\[\#2563eb\]/);
+    const wordmark = container.querySelector('[data-testid="brand-wordmark"]') as HTMLElement;
+    expect(wordmark).toBeInTheDocument();
+    expect(wordmark.className).toContain('rgb-text');
   });
 
-  it('renders Button with Modern Campus primary royal blue and secondary clean slate variants', () => {
+  it('renders Button with sharp RGB Split primary and secondary variants', () => {
     const { rerender } = render(<Button variant="primary">Start Learning</Button>);
     const primaryBtn = screen.getByRole('button', { name: /Start Learning/i });
-    expect(primaryBtn.className).toMatch(/bg-\[var\(--theme-yellow\)|bg-\[var\(--theme-dirty-white\)|bg-\[\#2563eb\]/);
+    expect(primaryBtn.className).toContain('button');
+    expect(primaryBtn.className).toContain('rounded-none');
 
     rerender(<Button variant="secondary">Browse Courses</Button>);
     const secondaryBtn = screen.getByRole('button', { name: /Browse Courses/i });
-    expect(secondaryBtn.className).toMatch(/bg-\[var\(--theme-surface\)|bg-slate-800/);
-    expect(secondaryBtn.className).toMatch(/border-\[var\(--theme-gray-border\)|border-slate-700/);
+    expect(secondaryBtn.className).toContain('bg-[var(--rgb-panel)]');
+    expect(secondaryBtn.className).toContain('rounded-none');
   });
 
-  it('renders ToolCard with subtle edtech borders, soft elevation, and academic blue circular arrow chip', () => {
+  it('renders ToolCard with sharp RGB Split geometry and action indicator', () => {
     const tool = TOOL_CATALOG[0]!;
     const { container } = render(
       <AuthProvider>
@@ -120,16 +121,12 @@ describe('Modern Campus & Clean EdTech Design System Suite', () => {
 
     const card = container.firstChild as HTMLElement;
     expect(card).toBeInTheDocument();
-    expect(card.className).toContain('rounded-2xl');
-    expect(card.className).toMatch(/border-\[var\(--theme-gray-border\)|border-slate-800/);
-    expect(card.className).toContain('shadow-sm');
-
-    // Action arrow chip uses dirty-white / royal blue
-    const arrowChip = card.querySelector('span.rounded-full');
-    expect(arrowChip).toBeInTheDocument();
+    expect(card.className).toContain('card');
+    expect(card.className).toContain('rounded-none');
+    expect(card.textContent).toContain('↗');
   });
 
-  it('renders HomePage with Modern Campus / Clean EdTech aesthetic and real live data', async () => {
+  it('renders HomePage with RGB Split aesthetic and real live data', async () => {
     const { container } = render(
       <ToastProvider>
         <AuthProvider>
@@ -149,20 +146,16 @@ describe('Modern Campus & Clean EdTech Design System Suite', () => {
       await screen.findByRole('heading', { name: /A new standard of learning & tools/i }),
     ).toBeInTheDocument();
 
-    // Live active members metric is rendered cleanly
-    expect(screen.getByText('2.3k')).toBeInTheDocument();
+    // Live active members metric label is rendered cleanly
     expect(screen.getByText(/active members/i)).toBeInTheDocument();
-
-    // Verify bento spotlight cards exist with collegiate navy & royal blue
-    const spotlightSection = container.querySelector('section.pt-6');
-    expect(spotlightSection).toBeInTheDocument();
+    expect(container.querySelector('section')).toBeInTheDocument();
   });
 
-  it('renders Card with Campus Dark Mode slate surface and subtle border', () => {
+  it('renders Card with dark RGB Split panel surface and sharp geometry', () => {
     const { container } = render(<Card>Card Content</Card>);
     const cardEl = container.firstChild as HTMLElement;
-    expect(cardEl.className).toMatch(/bg-\[var\(--theme-surface\)|bg-\[\#1e293b\]/);
-    expect(cardEl.className).toMatch(/border-\[var\(--theme-gray-border\)|border-slate-800/);
+    expect(cardEl.className).toContain('card');
+    expect(cardEl.className).toContain('bg-[var(--rgb-panel)]');
     expect(cardEl.className).not.toContain('border-black');
   });
 

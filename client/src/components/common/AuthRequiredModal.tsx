@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router';
+import { motion } from 'framer-motion';
 import { Lock, ArrowLeft, LogIn, UserPlus } from 'lucide-react';
+import { modalOverlayVariant, modalContentVariant } from '../motion/motionConfig.js';
 
 interface AuthRequiredModalProps {
   pageTitle?: string;
@@ -13,14 +15,24 @@ export const AuthRequiredModal: React.FC<AuthRequiredModalProps> = ({
   const redirectQuery = `?redirect=${encodeURIComponent(location.pathname + location.search)}`;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200"
+    <motion.div
+      variants={modalOverlayVariant}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-modal-title"
       aria-describedby="auth-modal-desc"
     >
-      <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] rounded-3xl p-8 max-w-sm sm:max-w-md w-full shadow-2xl text-center space-y-5 relative text-[var(--theme-dirty-white)]">
+      <motion.div
+        variants={modalContentVariant}
+        initial="hidden"
+        animate="visible"
+        exit="exit"
+        className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] rounded-3xl p-8 max-w-sm sm:max-w-md w-full shadow-2xl text-center space-y-5 relative text-[var(--theme-dirty-white)]"
+      >
         {/* Lock Icon */}
         <div className="w-16 h-16 rounded-2xl border border-[var(--theme-gray-border)] bg-[var(--theme-surface-raised)] flex items-center justify-center mx-auto shadow-sm">
           <Lock className="w-8 h-8 text-[var(--theme-dirty-white)] stroke-[2]" />
@@ -69,7 +81,7 @@ export const AuthRequiredModal: React.FC<AuthRequiredModalProps> = ({
             <span>Back to Home</span>
           </Link>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };

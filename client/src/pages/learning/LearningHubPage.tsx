@@ -806,8 +806,8 @@ export const LearningHubPage: React.FC = () => {
             <button
               type="button"
               onClick={(e) => handleToggleBookmark(e, post._id)}
-              className={`inline-flex items-center gap-1 hover:text-slate-100 ${
-                post.viewerBookmarked ? 'text-slate-100' : ''
+              className={`inline-flex items-center gap-1 hover:text-[var(--theme-dirty-white)] ${
+                post.viewerBookmarked ? 'text-[var(--theme-dirty-white)]' : ''
               }`}
               title="Bookmark"
             >
@@ -825,7 +825,7 @@ export const LearningHubPage: React.FC = () => {
       <div className="border-b border-[var(--theme-gray-border)] pb-6 mb-6 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-[var(--theme-dirty-white)] tracking-tight">
               Learn, Teach & Build Together
             </h1>
             <p className="text-slate-400 mt-2 max-w-2xl text-base">
@@ -1065,7 +1065,7 @@ export const LearningHubPage: React.FC = () => {
           {featured.length > 0 && category === 'All' && !search && page === 1 && (
             <div className="mb-6">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-lg font-black text-slate-100 flex items-center gap-2">
+                <h2 className="text-lg font-black text-[var(--theme-dirty-white)] flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-amber-500" /> Featured Learning Materials
                 </h2>
                 <span className="text-xs font-bold text-gray-500">Curated by VexoraMods</span>
@@ -1145,15 +1145,15 @@ export const LearningHubPage: React.FC = () => {
                   className={
                     viewMode === 'compact'
                       ? 'h-20 bg-[var(--theme-surface-raised)] p-4 animate-pulse'
-                      : 'h-28 bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 rounded-2xl p-4 animate-pulse'
+                      : 'h-28 bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] rounded-2xl p-4 animate-pulse'
                   }
                 />
               ))}
             </div>
           ) : posts.length === 0 ? (
-            <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 rounded-2xl p-10 text-center shadow-sm">
+            <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] rounded-2xl p-10 text-center shadow-sm">
               <BookOpen className="w-10 h-10 mx-auto mb-2 text-[var(--theme-gray-muted)]" />
-              <h3 className="text-lg font-black text-slate-100 mb-1">
+              <h3 className="text-lg font-black text-[var(--theme-dirty-white)] mb-1">
                 No learning materials match your filter yet
               </h3>
               <p className="text-xs text-[var(--theme-gray-muted)] mb-4">
@@ -1199,7 +1199,7 @@ export const LearningHubPage: React.FC = () => {
       {activeArea === 'topics' && (
         <div className="space-y-6">
           <div className="border-b border-[var(--theme-gray-border)] pb-4">
-            <h2 className="text-2xl font-black text-slate-100 mb-1">
+            <h2 className="text-2xl font-black text-[var(--theme-dirty-white)] mb-1">
               Categories & Multidisciplinary Topics
             </h2>
             <p className="text-xs text-gray-700">
@@ -1253,9 +1253,9 @@ export const LearningHubPage: React.FC = () => {
             ].map((group) => (
               <div
                 key={group.domain}
-                className="p-5 bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 rounded-2xl shadow-sm"
+                className="p-5 bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] rounded-2xl shadow-sm"
               >
-                <h3 className="text-sm font-black text-slate-100 uppercase mb-3 pb-1 border-b border-[var(--theme-gray-border)]">
+                <h3 className="text-sm font-black text-[var(--theme-dirty-white)] uppercase mb-3 pb-1 border-b border-[var(--theme-gray-border)]">
                   {group.domain}
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -1286,8 +1286,8 @@ export const LearningHubPage: React.FC = () => {
           </div>
 
           {discovery && discovery.trendingCategories.length > 0 && (
-            <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 rounded-2xl p-5 shadow-sm">
-              <h3 className="text-sm font-black text-slate-100 uppercase mb-3">
+            <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] rounded-2xl p-5 shadow-sm">
+              <h3 className="text-sm font-black text-[var(--theme-dirty-white)] uppercase mb-3">
                 Active Community Custom Topics
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -1314,7 +1314,7 @@ export const LearningHubPage: React.FC = () => {
       {activeArea === 'creators' && (
         <div className="space-y-8">
           {selectedCreator ? (
-            <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 p-6 sm:p-8 shadow-sm">
+            <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] p-6 sm:p-8 shadow-sm">
               <div className="flex items-center justify-between mb-6 pb-4 border-b border-[var(--theme-gray-border)]">
                 <button
                   type="button"
@@ -1342,7 +1342,7 @@ export const LearningHubPage: React.FC = () => {
                   {selectedCreator.displayName.charAt(0).toUpperCase()}
                 </div>
                 <div className="flex-1">
-                  <h2 className="text-2xl font-black text-slate-100">{selectedCreator.displayName}</h2>
+                  <h2 className="text-2xl font-black text-[var(--theme-dirty-white)]">{selectedCreator.displayName}</h2>
                   <p className="text-sm font-semibold text-[var(--theme-gray-muted)] mb-2">
                     @{selectedCreator.username} • {selectedCreator.headline}
                   </p>
@@ -1389,7 +1389,7 @@ export const LearningHubPage: React.FC = () => {
                 </div>
               </div>
 
-              <h3 className="text-lg font-black text-slate-100 mb-4">
+              <h3 className="text-lg font-black text-[var(--theme-dirty-white)] mb-4">
                 Published Learning Materials ({selectedCreator.publishedMaterials.length})
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
@@ -1398,7 +1398,7 @@ export const LearningHubPage: React.FC = () => {
 
               {selectedCreator.recentFeedback.length > 0 && (
                 <div>
-                  <h3 className="text-lg font-black text-slate-100 mb-4">
+                  <h3 className="text-lg font-black text-[var(--theme-dirty-white)] mb-4">
                     Recent Learner Reviews & Verified Feedback
                   </h3>
                   <div className="space-y-3">
@@ -1431,7 +1431,7 @@ export const LearningHubPage: React.FC = () => {
           ) : (
             <div className="space-y-6">
               <div className="border-b border-[var(--theme-gray-border)] pb-4">
-                <h2 className="text-2xl font-black text-slate-100 mb-1">
+                <h2 className="text-2xl font-black text-[var(--theme-dirty-white)] mb-1">
                   Featured Educators & Knowledge Creators
                 </h2>
                 <p className="text-sm text-gray-700">
@@ -1450,7 +1450,7 @@ export const LearningHubPage: React.FC = () => {
                   {discovery.recommendedCreators.map((creator) => (
                     <div
                       key={creator.userId}
-                      className="p-5 bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 rounded-2xl shadow-sm flex flex-col justify-between"
+                      className="p-5 bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] rounded-2xl shadow-sm flex flex-col justify-between"
                     >
                       <div>
                         <div className="flex items-center gap-3 mb-3">
@@ -1458,7 +1458,7 @@ export const LearningHubPage: React.FC = () => {
                             {creator.displayName.charAt(0).toUpperCase()}
                           </div>
                           <div>
-                            <h3 className="font-black text-base text-slate-100">
+                            <h3 className="font-black text-base text-[var(--theme-dirty-white)]">
                               {creator.displayName}
                             </h3>
                             <p className="text-xs font-bold text-gray-600">
@@ -1509,7 +1509,7 @@ export const LearningHubPage: React.FC = () => {
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--theme-gray-border)]">
             <div>
-              <h2 className="text-2xl font-black text-slate-100">My Personal Learning Library</h2>
+              <h2 className="text-2xl font-black text-[var(--theme-dirty-white)]">My Personal Learning Library</h2>
               <p className="text-sm text-gray-700">
                 Access your purchased courses, saved free materials, bookmarks, and learning
                 progress.
@@ -1599,13 +1599,13 @@ export const LearningHubPage: React.FC = () => {
       {activeArea === 'dashboard' && (
         <div className="space-y-8">
           {loadingDashboard || !dashboardData ? (
-            <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 p-12 text-center font-bold">
+            <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] p-12 text-center font-bold">
               Loading your real-time Creator Dashboard...
             </div>
           ) : (
             <>
               <div className="border-b border-[var(--theme-gray-border)] pb-4">
-                <h2 className="text-2xl font-black text-slate-100">Creator Dashboard & Analytics</h2>
+                <h2 className="text-2xl font-black text-[var(--theme-dirty-white)]">Creator Dashboard & Analytics</h2>
                 <p className="text-sm text-gray-700">
                   Track content reach, enrollee sales, available earnings, and payout status.
                 </p>
@@ -1636,7 +1636,7 @@ export const LearningHubPage: React.FC = () => {
 
                 <div className="sm:pl-4">
                   <div className="text-xs font-bold text-gray-500 uppercase">Verified Sales</div>
-                  <div className="text-2xl font-black text-slate-100 mt-1">
+                  <div className="text-2xl font-black text-[var(--theme-dirty-white)] mt-1">
                     {dashboardData.overview.verifiedPurchases}
                   </div>
                   <div className="text-[11px] font-bold text-gray-600 mt-0.5">
@@ -1646,7 +1646,7 @@ export const LearningHubPage: React.FC = () => {
 
                 <div className="sm:pl-4">
                   <div className="text-xs font-bold text-gray-500 uppercase">Gross Sales</div>
-                  <div className="text-2xl font-black text-slate-100 mt-1">
+                  <div className="text-2xl font-black text-[var(--theme-dirty-white)] mt-1">
                     PHP {dashboardData.overview.grossSales.toFixed(2)}
                   </div>
                   <div className="text-[11px] font-bold text-gray-600 mt-0.5">
@@ -1663,7 +1663,7 @@ export const LearningHubPage: React.FC = () => {
                   </div>
                   <div
                     data-testid="creator-available-earnings"
-                    className="text-2xl font-black text-slate-100 mt-1"
+                    className="text-2xl font-black text-[var(--theme-dirty-white)] mt-1"
                   >
                     PHP {dashboardData.overview.availableEarnings.toFixed(2)}
                   </div>
@@ -1674,7 +1674,7 @@ export const LearningHubPage: React.FC = () => {
 
                 <div className="sm:pl-4">
                   <div className="text-xs font-black text-amber-700 uppercase">Pending Payouts</div>
-                  <div className="text-2xl font-black text-slate-100 mt-1">
+                  <div className="text-2xl font-black text-[var(--theme-dirty-white)] mt-1">
                     PHP {dashboardData.overview.pendingPayouts.toFixed(2)}
                   </div>
                   <div className="text-[11px] font-bold text-gray-600 mt-0.5">
@@ -1684,9 +1684,9 @@ export const LearningHubPage: React.FC = () => {
               </div>
 
               {/* Manage Published, Draft & Archived Materials */}
-              <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 rounded-2xl p-6 shadow-sm">
+              <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] rounded-2xl p-6 shadow-sm">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-black text-slate-100">
+                  <h3 className="text-xl font-black text-[var(--theme-dirty-white)]">
                     Manage Your Learning Materials ({dashboardData.materials.length})
                   </h3>
                   <button
@@ -1765,8 +1765,8 @@ export const LearningHubPage: React.FC = () => {
 
               {/* Payout Request & Creator Profile Settings */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 rounded-2xl p-6 shadow-sm">
-                  <h3 className="text-lg font-black text-slate-100 flex items-center gap-2 mb-3">
+                <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] rounded-2xl p-6 shadow-sm">
+                  <h3 className="text-lg font-black text-[var(--theme-dirty-white)] flex items-center gap-2 mb-3">
                     <Wallet className="w-5 h-5" /> Request Earnings Payout
                   </h3>
                   <p className="text-xs text-gray-600 mb-4">
@@ -1853,8 +1853,8 @@ export const LearningHubPage: React.FC = () => {
                 </div>
 
                 {/* Creator Public Profile Editor */}
-                <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 rounded-2xl p-6 shadow-sm">
-                  <h3 className="text-lg font-black text-slate-100 mb-3">
+                <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] rounded-2xl p-6 shadow-sm">
+                  <h3 className="text-lg font-black text-[var(--theme-dirty-white)] mb-3">
                     Public Creator Profile Settings
                   </h3>
                   <form onSubmit={handleSaveCreatorProfile} className="space-y-3">
@@ -1917,7 +1917,7 @@ export const LearningHubPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={savingProfile}
-                      className="px-5 py-2.5 bg-[#4ADE80] text-slate-100 font-black text-xs uppercase border border-[var(--theme-gray-border)] shadow-sm cursor-pointer"
+                      className="px-5 py-2.5 bg-[#4ADE80] text-[var(--theme-dirty-white)] font-black text-xs uppercase border border-[var(--theme-gray-border)] shadow-sm cursor-pointer"
                     >
                       {savingProfile ? 'Saving...' : 'Save Creator Profile'}
                     </button>
@@ -1932,9 +1932,9 @@ export const LearningHubPage: React.FC = () => {
       {/* Create / Edit Learning Material Modal (Phases 1, 2, 3, 12) */}
       {showCreateModal && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 p-6 sm:p-8 max-w-4xl w-full shadow-sm my-8 max-h-[92vh] overflow-y-auto">
+          <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] p-6 sm:p-8 max-w-4xl w-full shadow-sm my-8 max-h-[92vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-6 pb-3 border-b border-[var(--theme-gray-border)]">
-              <h2 className="text-2xl font-black text-slate-100">
+              <h2 className="text-2xl font-black text-[var(--theme-dirty-white)]">
                 {editingPostId ? 'Edit Learning Material' : 'Publish to VexoraMods Learning Hub'}
               </h2>
               <button
@@ -2206,7 +2206,7 @@ export const LearningHubPage: React.FC = () => {
                   {chapters.map((ch, cIdx) => (
                     <div
                       key={ch.chapterId}
-                      className="p-3 bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 rounded-xl space-y-3"
+                      className="p-3 bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] rounded-xl space-y-3"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <input

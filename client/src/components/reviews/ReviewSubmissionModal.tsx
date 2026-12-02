@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Star, X, Send, Lock } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.js';
 import { useToast } from '../../context/ToastContext.js';
 import { reviewApi, type ReviewItem } from '../../services/reviewApi.js';
+import { modalOverlayVariant, modalContentVariant } from '../motion/motionConfig.js';
 
 interface ReviewSubmissionModalProps {
   isOpen: boolean;
@@ -31,8 +33,6 @@ export const ReviewSubmissionModal: React.FC<ReviewSubmissionModalProps> = ({
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [comment, setComment] = useState<string>('');
   const [submitting, setSubmitting] = useState<boolean>(false);
-
-  if (!isOpen) return null;
 
   const activeStar = hoverRating || rating;
 
@@ -80,13 +80,25 @@ export const ReviewSubmissionModal: React.FC<ReviewSubmissionModalProps> = ({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="write-review-modal-title"
-    >
-      <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-5 relative text-[var(--theme-dirty-white)]">
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          variants={modalOverlayVariant}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="write-review-modal-title"
+        >
+          <motion.div
+            variants={modalContentVariant}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-5 relative text-[var(--theme-dirty-white)]"
+          >
         <div className="flex items-start justify-between gap-4">
           <div>
             <span className="inline-block px-2.5 py-0.5 rounded-lg bg-[var(--theme-surface-raised)] border border-[var(--theme-gray-border)] text-[10px] font-mono font-bold uppercase text-[var(--theme-dirty-white)] mb-1.5">
@@ -218,7 +230,9 @@ export const ReviewSubmissionModal: React.FC<ReviewSubmissionModalProps> = ({
             </div>
           </form>
         )}
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

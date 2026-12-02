@@ -5,7 +5,6 @@ import path from 'node:path';
 import { render } from '@testing-library/react';
 import { BrowserRouter } from 'react-router';
 import { Header } from '../components/layout/Header.js';
-import { Footer } from '../components/layout/Footer.js';
 import { Card } from '../components/common/Card.js';
 import { Button } from '../components/common/Button.js';
 import { BrandLogo } from '../components/common/BrandLogo.js';
@@ -14,29 +13,47 @@ import { ToastProvider } from '../context/ToastContext.js';
 import { LockedPageModal } from '../components/common/LockedPageModal.js';
 import { AuthRequiredModal } from '../components/common/AuthRequiredModal.js';
 
-describe('60-30-10 Black (#101010), Silver (#d9dadc), and Yellow (#ffc93c) Theme Suite', () => {
-  it('defines centralized CSS variables for 60% black (#101010), 30% silver (#d9dadc), and 10% yellow (#ffc93c) in index.css', () => {
+describe('Chromatic Aberration / RGB Split Design System Suite', () => {
+  it('defines centralized RGB Split CSS variables, classes, keyframes, and reduced-motion rules in index.css', () => {
     const cssPath = path.resolve(__dirname, '../index.css');
     const cssContent = fs.readFileSync(cssPath, 'utf-8');
 
-    // Centralized theme tokens
-    expect(cssContent).toMatch(/--theme-canvas:\s*#101010/i);
-    expect(cssContent).toMatch(/--theme-silver:\s*#d9dadc/i);
-    expect(cssContent).toMatch(/--theme-dirty-white:\s*#d9dadc/i);
-    expect(cssContent).toMatch(/--theme-yellow:\s*#ffc93c/i);
-    expect(cssContent).toMatch(/--theme-10-accent:\s*var\(--theme-yellow\)/i);
-    expect(cssContent).toMatch(/--bg-page:\s*var\(--theme-canvas\)/i);
-    expect(cssContent).toMatch(/--text-primary:\s*var\(--theme-silver\)|var\(--theme-dirty-white\)/i);
+    expect(cssContent).toMatch(/--red:\s*#FF0000/i);
+    expect(cssContent).toMatch(/--green:\s*#00FF00/i);
+    expect(cssContent).toMatch(/--blue:\s*#0000FF/i);
+    expect(cssContent).toMatch(/--black:\s*#000000/i);
+    expect(cssContent).toMatch(/--cyan:\s*#00FFFF/i);
+    expect(cssContent).toMatch(/--magenta:\s*#FF00FF/i);
+    expect(cssContent).toMatch(/--surface:\s*#0A0A0A/i);
+
+    expect(cssContent).toMatch(/--theme-canvas:\s*var\(--surface\)/i);
+    expect(cssContent).toMatch(/--bg-page:\s*var\(--surface\)/i);
+    expect(cssContent).toMatch(/\.rgb-text\b/);
+    expect(cssContent).toMatch(/\.media::after\b/);
+    expect(cssContent).toMatch(/@keyframes\s+rgb-split\b/);
+    expect(cssContent).toMatch(/@keyframes\s+scan\b/);
+    expect(cssContent).toMatch(/@keyframes\s+flicker\b/);
+    expect(cssContent).toMatch(/@keyframes\s+glitch\b/);
+    expect(cssContent).toMatch(/outline:\s*2px solid var\(--cyan\)/i);
+    expect(cssContent).toMatch(/prefers-reduced-motion:\s*reduce/i);
+
+    const htmlPath = path.resolve(__dirname, '../../index.html');
+    const htmlContent = fs.readFileSync(htmlPath, 'utf-8');
+    expect(htmlContent).not.toContain('ffc93c');
+    expect(htmlContent).toContain('%23FF0000');
+    expect(htmlContent).toContain('%2300FFFF');
   });
 
-  it('renders Card with centralized surface variable and gray border', () => {
-    const { container } = render(<Card>Theme Card</Card>);
+  it('renders Card with dark RGB Split card class and sharp geometry', () => {
+    const { container } = render(<Card>Signal Card</Card>);
     const cardEl = container.firstChild as HTMLElement;
-    expect(cardEl.className).toMatch(/bg-\[var\(--theme-surface\)\]|bg-theme-surface/);
-    expect(cardEl.className).toMatch(/border-\[var\(--theme-gray-border\)\]|border-theme-gray/);
+    expect(cardEl.className).toContain('card');
+    expect(cardEl.className).toContain('rounded-none');
+    expect(cardEl.className).not.toContain('shadow-');
+    expect(cardEl.className).not.toContain('rounded-2xl');
   });
 
-  it('renders Header with soft black canvas background and gray border', () => {
+  it('renders Header with dark surface background and sharp border', () => {
     const { container } = render(
       <ToastProvider>
         <AuthProvider>
@@ -49,44 +66,39 @@ describe('60-30-10 Black (#101010), Silver (#d9dadc), and Yellow (#ffc93c) Theme
 
     const headerEl = container.querySelector('header');
     expect(headerEl).toBeInTheDocument();
-    expect(headerEl?.className).toMatch(/bg-\[var\(--theme-canvas\)|bg-theme-canvas/);
-    expect(headerEl?.className).toMatch(/border-\[var\(--theme-gray-border\)|border-theme-gray/);
+    expect(headerEl?.className).toMatch(/bg-\[var\(--surface\)\]|bg-\[var\(--theme-canvas\)\]/);
+    expect(headerEl?.className).toMatch(/border-white\/15|border-\[var\(--theme-gray-border\)\]/);
   });
 
-  it('renders BrandLogo and Buttons with theme variables for seamless retheming', () => {
+  it('renders BrandLogo with rgb-text and Buttons with sharp RGB button geometry', () => {
     const { container: buttonContainer } = render(
-      <Button variant="primary">Dirty White Primary</Button>,
+      <Button variant="primary">RGB Primary</Button>,
     );
     const btn = buttonContainer.firstChild as HTMLElement;
-    expect(btn.className).toMatch(/bg-\[var\(--theme-yellow\)\]|bg-\[var\(--theme-dirty-white\)\]|bg-theme-dirty-white/);
+    expect(btn.className).toContain('button');
+    expect(btn.className).toContain('rounded-none');
 
     const { container: logoContainer } = render(<BrandLogo size="md" />);
-    const emblem = logoContainer.querySelector('[data-testid="brand-emblem"]');
-    expect(emblem).toBeInTheDocument();
-    expect(emblem?.className).toMatch(/bg-\[var\(--theme-yellow\)\]|bg-\[var\(--theme-dirty-white\)\]|bg-\[var\(--theme-surface-raised\)\]/);
+    expect(logoContainer.querySelector('[data-testid="brand-mark"]')).not.toBeInTheDocument();
+
+    const wordmark = logoContainer.querySelector('[data-testid="brand-wordmark"]');
+    expect(wordmark).toBeInTheDocument();
+    expect(wordmark?.className).toContain('rgb-text');
   });
 
-  it('renders modals and feature common components with centralized theme variables', () => {
+  it('renders modals with centralized theme surface variables', () => {
     const { container: lockedContainer } = render(
       <BrowserRouter>
         <LockedPageModal title="Locked Feature" />
       </BrowserRouter>,
     );
-    const lockedCard = lockedContainer.querySelector('.rounded-2xl, .rounded-3xl');
-    expect(lockedCard?.className).toMatch(/var\(--theme-surface\)/);
+    expect(lockedContainer.innerHTML).toMatch(/var\(--theme-surface\)|var\(--surface\)/);
 
     const { container: authContainer } = render(
       <BrowserRouter>
         <AuthRequiredModal pageTitle="Login Required" />
       </BrowserRouter>,
     );
-    const authCard = authContainer.querySelector('.rounded-2xl, .rounded-3xl');
-    expect(authCard?.className).toMatch(/var\(--theme-surface\)/);
-  });
-
-  it('ensures index.css specifies yellow button overrides for global action buttons', () => {
-    const cssPath = path.resolve(__dirname, '../index.css');
-    const cssContent = fs.readFileSync(cssPath, 'utf-8');
-    expect(cssContent).toMatch(/button\[class\*="bg-\[var\(--theme-dirty-white\)\]"\].*var\(--theme-yellow\)/s);
+    expect(authContainer.innerHTML).toMatch(/var\(--theme-surface\)|var\(--surface\)/);
   });
 });

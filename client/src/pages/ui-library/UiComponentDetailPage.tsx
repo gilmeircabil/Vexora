@@ -94,8 +94,8 @@ export const UiComponentDetailPage: React.FC = () => {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-bold text-slate-400">
-        <Link to="/ui-library" className="hover:text-slate-100 transition flex items-center gap-1">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-bold text-[var(--theme-gray-muted)]">
+        <Link to="/ui-library" className="hover:text-[var(--theme-dirty-white)] transition flex items-center gap-1">
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>UI Library</span>
         </Link>
@@ -245,7 +245,7 @@ export const UiComponentDetailPage: React.FC = () => {
                   onClick={() => setCodeTab(tab)}
                   className={`px-3 py-1 rounded-lg text-xs font-mono font-bold uppercase transition cursor-pointer ${
                     codeTab === tab
-                      ? 'bg-yellow-400 text-slate-100'
+                      ? 'bg-white text-[var(--black)]'
                       : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
                   }`}
                 >

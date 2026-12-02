@@ -72,15 +72,14 @@ describe('Common UI Components', () => {
     expect(screen.getByRole('link')).toHaveAttribute('href', `/tools/${tool.slug}`);
   });
 
-  it('renders BrandLogo with high-contrast accent emblem badge and dark icon', () => {
+  it('renders BrandLogo as a pure Swiss typographic wordmark', () => {
     render(<BrandLogo size="md" showTagline />);
-    const emblem = screen.getByTestId('brand-emblem');
-    expect(emblem).toBeInTheDocument();
-    expect(emblem.className).toMatch(/bg-\[var\(--theme-yellow\)\]|bg-\[var\(--theme-dirty-white\)\]/);
-    expect(emblem).toHaveClass('text-[var(--theme-canvas)]');
+    const wordmark = screen.getByTestId('brand-wordmark');
+    expect(wordmark).toBeInTheDocument();
     expect(screen.getByText('Vexora')).toBeInTheDocument();
     expect(screen.getByText('Mods')).toBeInTheDocument();
-    expect(screen.getByTestId('brand-beta-badge')).toHaveTextContent(/beta/i);
+    expect(screen.queryByTestId('brand-emblem')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('brand-beta-badge')).not.toBeInTheDocument();
     expect(screen.getByText('Everything You Need. One Platform. Free.')).toBeInTheDocument();
   });
 

@@ -340,7 +340,7 @@ export const LearningPostDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 p-8 animate-pulse h-96" />
+        <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] p-8 animate-pulse h-96" />
       </div>
     );
   }
@@ -348,7 +348,7 @@ export const LearningPostDetailPage: React.FC = () => {
   if (!post) {
     return (
       <div className="space-y-6">
-        <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 p-10 text-center shadow-sm">
+        <div className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] p-10 text-center shadow-sm">
           <h1 className="text-2xl font-black mb-2">Post Not Found</h1>
           <p className="text-gray-600 mb-6">
             This learning post may have been removed or does not exist.
@@ -375,7 +375,7 @@ export const LearningPostDetailPage: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
         <Link
           to="/learning"
-          className="inline-flex items-center gap-2 text-sm font-black text-slate-100 hover:underline"
+          className="inline-flex items-center gap-2 text-sm font-black text-[var(--theme-dirty-white)] hover:underline"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Learning Hub
         </Link>
@@ -394,7 +394,7 @@ export const LearningPostDetailPage: React.FC = () => {
       </div>
 
       {/* Main Learning Material Container */}
-      <article className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 p-6 sm:p-10 shadow-sm mb-8">
+      <article className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] p-6 sm:p-10 shadow-sm mb-8">
         <div className="flex flex-wrap items-center gap-2 mb-4">
           <span
             className={`px-3 py-1 border border-[var(--theme-gray-border)] text-xs font-bold uppercase rounded-lg ${
@@ -541,7 +541,7 @@ export const LearningPostDetailPage: React.FC = () => {
                       : `Buy Now • ${post.currency || 'PHP'} ${post.price}`}
                   </button>
                 ) : (
-                  <div className="p-4 bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 space-y-2">
+                  <div className="p-4 bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] space-y-2">
                     <div className="text-xs font-black uppercase">
                       Checkout Session Ready ({pendingCheckout.paymentProvider})
                     </div>
@@ -592,7 +592,7 @@ export const LearningPostDetailPage: React.FC = () => {
           <div className="mb-8 border border-[var(--theme-gray-border)] bg-[var(--theme-surface-raised)] rounded-2xl p-5">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-[var(--theme-gray-border)]">
               <div>
-                <h3 className="text-lg font-black text-slate-100 flex items-center gap-2">
+                <h3 className="text-lg font-black text-[var(--theme-dirty-white)] flex items-center gap-2">
                   <BookOpen className="w-5 h-5" /> Course Curriculum ({post.chapters.length}{' '}
                   Chapters)
                 </h3>
@@ -608,8 +608,8 @@ export const LearningPostDetailPage: React.FC = () => {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="lg:col-span-5 space-y-3">
                 {post.chapters.map((ch) => (
-                  <div key={ch.chapterId} className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 rounded-xl p-3">
-                    <div className="font-black text-sm text-slate-100 mb-2">{ch.title}</div>
+                  <div key={ch.chapterId} className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] rounded-xl p-3">
+                    <div className="font-black text-sm text-[var(--theme-dirty-white)] mb-2">{ch.title}</div>
                     <div className="space-y-1.5">
                       {ch.lessons.map((les) => {
                         const isCompleted = completedLessons.includes(les.lessonId);
@@ -647,7 +647,7 @@ export const LearningPostDetailPage: React.FC = () => {
                 ))}
               </div>
 
-              <div className="lg:col-span-7 bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 p-5">
+              <div className="lg:col-span-7 bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] p-5">
                 {activeLesson ? (
                   activeLesson.isLocked ? (
                     <div className="text-center py-12">
@@ -693,7 +693,7 @@ export const LearningPostDetailPage: React.FC = () => {
         {/* Step-by-Step Guide Viewer */}
         {post.steps && post.steps.length > 0 && (
           <div className="mb-8 space-y-3">
-            <h3 className="text-lg font-black text-slate-100 flex items-center gap-2">
+            <h3 className="text-lg font-black text-[var(--theme-dirty-white)] flex items-center gap-2">
               <ListChecks className="w-5 h-5" /> Step-by-Step Guide
             </h3>
             {post.steps.map((st) => (
@@ -710,7 +710,7 @@ export const LearningPostDetailPage: React.FC = () => {
         {/* Code Examples & Project Snippets */}
         {post.codeSnippets && post.codeSnippets.length > 0 && (
           <div className="mb-8 space-y-3">
-            <h3 className="text-lg font-black text-slate-100 flex items-center gap-2">
+            <h3 className="text-lg font-black text-[var(--theme-dirty-white)] flex items-center gap-2">
               <Code2 className="w-5 h-5" /> Code Examples & Project Snippets
             </h3>
             {post.codeSnippets.map((snip, idx) => (
@@ -799,10 +799,10 @@ export const LearningPostDetailPage: React.FC = () => {
       </article>
 
       {/* PHASE 8: FORMAL RATINGS & REVIEWS SECTION (Separate from Discussion Comments) */}
-      <section className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-slate-100 p-6 sm:p-8 rounded-2xl shadow-sm mb-8">
+      <section className="bg-[var(--theme-surface)] border border-[var(--theme-gray-border)] text-[var(--theme-dirty-white)] p-6 sm:p-8 rounded-2xl shadow-sm mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-[var(--theme-gray-border)]">
           <div>
-            <h2 className="text-xl font-black text-slate-100 flex items-center gap-2">
+            <h2 className="text-xl font-black text-[var(--theme-dirty-white)] flex items-center gap-2">
               <Star className="w-5 h-5 fill-amber-400 text-amber-500" /> Learner Ratings & Reviews (
               {reviewSummary.totalApproved})
             </h2>

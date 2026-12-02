@@ -422,7 +422,7 @@ export const DesignStudioPage: React.FC = () => {
         {activeTab !== 'templates' ? (
           isLoading ? (
             <div className="flex flex-col items-center justify-center py-20 text-gray-500 gap-3">
-              <Loader2 className="w-8 h-8 animate-spin text-slate-100" />
+              <Loader2 className="w-8 h-8 animate-spin text-[var(--theme-dirty-white)]" />
               <span className="text-sm font-bold">Loading your designs...</span>
             </div>
           ) : displayedProjects.length === 0 ? (

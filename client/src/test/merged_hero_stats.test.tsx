@@ -20,9 +20,12 @@ describe('Unified Hero & Platform Statistics Suite', () => {
 
     const mergedContainer = screen.getByTestId('hero-stats-unified-card');
     expect(mergedContainer).toBeInTheDocument();
+    expect(mergedContainer.className).not.toContain('bg-[var(--rgb-panel)]');
 
     // Verify Hero content exists inside the merged container
-    expect(mergedContainer).toContainElement(screen.getByTestId('mascot-speech-bubble'));
+    expect(mergedContainer).toContainElement(
+      screen.getByRole('heading', { name: /A new standard of excellence/i }),
+    );
     expect(mergedContainer).toContainElement(screen.getByTestId('hero-experience-counter'));
 
     // Verify Platform Statistics heading and metrics exist inside the same container

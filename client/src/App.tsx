@@ -11,6 +11,7 @@ import { MascotProvider } from './context/MascotContext.js';
 import { UiLibraryFavoritesProvider } from './features/ui-library/context/UiLibraryFavoritesContext.js';
 import { FloatingMascotWidget } from './components/mascot/FloatingMascotWidget.js';
 import { AppLayout } from './components/layout/AppLayout.js';
+import { MotionRoot } from './components/motion/MotionPrimitives.js';
 
 import { HomePage } from './pages/HomePage.js';
 import { ToolsDirectoryPage } from './pages/ToolsDirectoryPage.js';
@@ -105,6 +106,7 @@ import { LoveLinkRecipientPage } from './pages/lovelink/LoveLinkRecipientPage.js
 
 export const App: React.FC = () => {
   return (
+    <MotionRoot>
     <ThemeProvider>
       <ToastProvider>
         <AuthProvider>
@@ -315,6 +317,7 @@ export const App: React.FC = () => {
         </AuthProvider>
       </ToastProvider>
     </ThemeProvider>
+    </MotionRoot>
   );
 };
 
